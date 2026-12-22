@@ -1,0 +1,36 @@
+{
+  "dataset_version": "synthetic-v1.0",
+  "dataset_type": "synthetic",
+  "generated_at": "2026-12-22T18:35:49.749921+00:00",
+  "random_seed": 42,
+  "total_messages": 2400,
+  "unique_normalized_messages": 2400,
+  "unique_template_groups": 140,
+  "label_distribution": {
+    "genuine": 1200,
+    "fraudulent": 1200
+  },
+  "category_distribution": {
+    "account_verification": 171,
+    "bank_impersonation": 172,
+    "community_reminder": 171,
+    "delivery_scam": 171,
+    "fake_job_offer": 171,
+    "genuine_appointment": 172,
+    "genuine_banking": 172,
+    "genuine_delivery": 172,
+    "lottery_scam": 172,
+    "personal_message": 171,
+    "phishing_link": 171,
+    "prize_reward": 172,
+    "service_receipt": 171,
+    "work_school": 171
+  },
+  "channel_distribution": {
+    "Email": 885,
+    "WhatsApp": 750,
+    "SMS": 765
+  },
+  "sha256_prefix": "53f0c924deb6d286",
+  "notes": "100% synthetic made-up messages generated for Sprintathon C-I development. Template groups enable leak-free Group-based train/val/test splitting. Contains zero personal data and zero copies of the 10 Sprintathon sample messages."
+}

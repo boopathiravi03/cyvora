@@ -1,0 +1,6 @@
+# ML runtime & training dependencies (single source of truth; referenced by backend/requirements.txt)
+# scikit-learn>=1.6.0 is required for sklearn.frozen.FrozenEstimator
+scikit-learn>=1.6.0,<2.0.0
+numpy>=1.26.0,<3.0.0
+scipy>=1.13.0,<2.0.0
+joblib>=1.4.0,<2.0.0

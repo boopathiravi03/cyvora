@@ -1,0 +1,53 @@
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+*.local
+*.log
+
+# Python / Backend
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+
+# Environment variables & secrets / private keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.jks
+*credentials*.json
+*secret*.json
+
+# Database files, backup archives & manifests (never commit user data)
+*.db
+*.sqlite
+*.sqlite3
+backups/
+*.dump
+*.manifest.json
+
+# ML artifacts (generated locally / in CI via reproducible scripts)
+*.joblib
+ml/models/*.pkl
+ml/models/*.pt
+ml/models/*.bin
+ml/models/*.safetensors
+ml/datasets/splits/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

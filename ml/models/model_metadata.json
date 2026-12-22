@@ -1,0 +1,138 @@
+{
+  "model_version": "cyvora-logreg-v1.0.0",
+  "model_type": "LogisticRegression + TF-IDF Pipeline (scikit-learn)",
+  "model_label": "AI MODEL \u2013 SYNTHETIC DATA TRAINED",
+  "selected_architecture": "word_tfidf_logreg",
+  "is_calibrated": true,
+  "calibration_method": "sigmoid (FrozenEstimator on validation split)",
+  "class_weight": "balanced",
+  "random_seed": 42,
+  "trained_at": "2026-12-22T18:35:52.376539+00:00",
+  "dataset_type": "synthetic",
+  "dataset_version": "synthetic-v1.0",
+  "dataset_size": 2400,
+  "validation_skipped_records": {
+    "missing": 0,
+    "invalid_label": 0,
+    "duplicate": 0
+  },
+  "split_sizes": {
+    "train": 1677,
+    "validation": 360,
+    "test": 363
+  },
+  "leakage_audit": {
+    "group_overlap_train_val": 0,
+    "group_overlap_train_test": 0,
+    "group_overlap_val_test": 0,
+    "exact_overlap_train_val": 0,
+    "exact_overlap_train_test": 0,
+    "exact_overlap_val_test": 0,
+    "near_duplicate_train_test_jaccard_085": 0,
+    "max_train_test_token_jaccard": 0.4
+  },
+  "feature_config": {
+    "word_ngram_range": [
+      1,
+      2
+    ],
+    "word_max_features": 8000,
+    "sublinear_tf": true
+  },
+  "validation_experiments": {
+    "word_only_logreg": {
+      "threshold": 0.5,
+      "accuracy": 0.9833,
+      "precision_fraud": 0.9738,
+      "recall_fraud": 0.9947,
+      "f1_fraud": 0.9841,
+      "genuine_false_positive_rate": 0.0289,
+      "roc_auc": 0.999,
+      "brier_score": 0.0345,
+      "log_loss": 0.1631,
+      "confusion_matrix": {
+        "true_negative_genuine": 168,
+        "false_positive_genuine_flagged": 5,
+        "false_negative_fraud_missed": 1,
+        "true_positive_fraud_caught": 186
+      }
+    },
+    "word_and_char_logreg": {
+      "threshold": 0.5,
+      "accuracy": 0.9222,
+      "precision_fraud": 0.9206,
+      "recall_fraud": 0.9305,
+      "f1_fraud": 0.9255,
+      "genuine_false_positive_rate": 0.0867,
+      "roc_auc": 0.9934,
+      "brier_score": 0.0341,
+      "log_loss": 0.1409,
+      "confusion_matrix": {
+        "true_negative_genuine": 158,
+        "false_positive_genuine_flagged": 15,
+        "false_negative_fraud_missed": 13,
+        "true_positive_fraud_caught": 174
+      }
+    },
+    "selected_base_calibrated_check": {
+      "threshold": 0.5,
+      "accuracy": 0.9917,
+      "precision_fraud": 0.9946,
+      "recall_fraud": 0.9893,
+      "f1_fraud": 0.992,
+      "genuine_false_positive_rate": 0.0058,
+      "roc_auc": 0.999,
+      "brier_score": 0.0162,
+      "log_loss": 0.0545,
+      "confusion_matrix": {
+        "true_negative_genuine": 172,
+        "false_positive_genuine_flagged": 1,
+        "false_negative_fraud_missed": 2,
+        "true_positive_fraud_caught": 185
+      }
+    }
+  },
+  "test_metrics": {
+    "threshold": 0.5,
+    "accuracy": 0.9835,
+    "precision_fraud": 1.0,
+    "recall_fraud": 0.9651,
+    "f1_fraud": 0.9822,
+    "genuine_false_positive_rate": 0.0,
+    "roc_auc": 1.0,
+    "brier_score": 0.011,
+    "log_loss": 0.0456,
+    "confusion_matrix": {
+      "true_negative_genuine": 191,
+      "false_positive_genuine_flagged": 0,
+      "false_negative_fraud_missed": 6,
+      "true_positive_fraud_caught": 166
+    }
+  },
+  "test_metrics_uncalibrated_base": {
+    "threshold": 0.5,
+    "accuracy": 0.989,
+    "precision_fraud": 1.0,
+    "recall_fraud": 0.9767,
+    "f1_fraud": 0.9882,
+    "genuine_false_positive_rate": 0.0,
+    "roc_auc": 1.0,
+    "brier_score": 0.0349,
+    "log_loss": 0.1698,
+    "confusion_matrix": {
+      "true_negative_genuine": 191,
+      "false_positive_genuine_flagged": 0,
+      "false_negative_fraud_missed": 4,
+      "true_positive_fraud_caught": 168
+    }
+  },
+  "artifact_file": "cyvora_logreg_v1.joblib",
+  "artifact_sha256": "2ed2d66fff67cf11236b99634b5f27e8061b7435cf37881957946e2b7a829479",
+  "artifact_size_bytes": 188015,
+  "limitations": [
+    "Trained strictly on synthetic English messages created for Sprintathon C-I development.",
+    "Held-out synthetic benchmark metrics do NOT represent real-world production phishing accuracy.",
+    "Non-English scripts (e.g., Tamil) were not represented in the synthetic training corpus; predictions rely primarily on shared URL/currency/rule cues and should be treated as inconclusive.",
+    "Novel scam wording outside synthetic template families may be missed or misclassified."
+  ]
+}

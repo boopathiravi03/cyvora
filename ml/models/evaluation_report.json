@@ -1,0 +1,35 @@
+{
+  "model_version": "cyvora-logreg-v1.0.0",
+  "evaluated_at": "2026-12-22T18:35:52.376539+00:00",
+  "dataset_type": "synthetic",
+  "split": "held-out test set (unseen template groups)",
+  "test_size": 363,
+  "metrics": {
+    "threshold": 0.5,
+    "accuracy": 0.9835,
+    "precision_fraud": 1.0,
+    "recall_fraud": 0.9651,
+    "f1_fraud": 0.9822,
+    "genuine_false_positive_rate": 0.0,
+    "roc_auc": 1.0,
+    "brier_score": 0.011,
+    "log_loss": 0.0456,
+    "confusion_matrix": {
+      "true_negative_genuine": 191,
+      "false_positive_genuine_flagged": 0,
+      "false_negative_fraud_missed": 6,
+      "true_positive_fraud_caught": 166
+    }
+  },
+  "leakage_audit": {
+    "group_overlap_train_val": 0,
+    "group_overlap_train_test": 0,
+    "group_overlap_val_test": 0,
+    "exact_overlap_train_val": 0,
+    "exact_overlap_train_test": 0,
+    "exact_overlap_val_test": 0,
+    "near_duplicate_train_test_jaccard_085": 0,
+    "max_train_test_token_jaccard": 0.4
+  },
+  "note": "Synthetic benchmark results do not represent real-world accuracy."
+}

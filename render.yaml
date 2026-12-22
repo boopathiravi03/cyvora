@@ -1,0 +1,56 @@
+# Render Blueprint configuration for CYVORA FastAPI backend.
+# This file prepares deployment configuration only — it does NOT create a paid
+# database or deploy automatically. Supply secret values manually in the Render dashboard.
+#
+# IMPORTANT: Keep rootDir at repository root so BOTH `backend/` and `ml/` are available
+# during build (for `-r ../ml/requirements.txt` and `python -m ml.training.build_model`)
+# and at runtime (for `ml/models/cyvora_logreg_v1.joblib`).
+
+services:
+  - type: web
+    name: cyvora-api
+    runtime: python
+    plan: free
+    buildCommand: >-
+      python -m pip install --upgrade pip &&
+      python -m pip install -r backend/requirements.txt &&
+      python -m ml.training.build_model
+    # Runs Alembic migrations once per deploy before traffic shifts (supported on paid plans;
+    # on Render Free tier run migrations manually or chain them in startCommand — see docs/DEPLOYMENT.md).
+    preDeployCommand: cd backend && python -m alembic upgrade head
+    startCommand: cd backend && python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: APP_NAME
+        value: "CYVORA API"
+      - key: APP_VERSION
+        value: "0.3.0-sprint3"
+      - key: APP_ENV
+        value: "production"
+      - key: MODEL_ARTIFACT
+        value: "cyvora_logreg_v1.joblib"
+      - key: EXPECTED_MODEL_VERSION
+        value: "cyvora-logreg-v1.0.0"
+      - key: JWT_ALGORITHM
+        value: "HS256"
+      - key: JWT_EXPIRE_MINUTES
+        value: "60"
+      - key: AUTH_RATE_LIMIT
+        value: "10/minute"
+      - key: REDIS_REQUIRED_IN_PRODUCTION
+        value: "true"
+      - key: TOKEN_CLEANUP_ENABLED
+        value: "true"
+      - key: TOKEN_CLEANUP_INTERVAL_MINUTES
+        value: "60"
+      # Secrets and environment-specific origins — set manually in Render Dashboard (never commit real values)
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: REDIS_URL
+        sync: false
